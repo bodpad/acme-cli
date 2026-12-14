@@ -45,5 +45,8 @@ func (c *Client) Orders(date string) ([]Order, error) {
 	var body struct {
 		Orders []Order `json:"orders"`
 	}
-	return body.Orders, json.NewDecoder(res.Body).Decode(&body)
+	if err := json.NewDecoder(res.Body).Decode(&body); err != nil {
+		return nil, err
+	}
+	return body.Orders, nil
 }
