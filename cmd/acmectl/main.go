@@ -7,7 +7,7 @@ import (
 	"github.com/bodpad/acme-cli/internal/client"
 )
 
-var version = "0.4.0"
+var version = "0.4.1"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -15,8 +15,8 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
-	case "version":
-		fmt.Println(version)
+	case "version", "--version", "-v":
+		fmt.Println("acmectl " + version)
 	case "orders":
 		if err := ordersCmd(os.Args[2:]); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
