@@ -23,7 +23,7 @@ func New(base, token string) *Client {
 	if base == "" {
 		base = "http://localhost:3001"
 	}
-	return &Client{base: base, token: token, http: &http.Client{Timeout: 15 * time.Second}}
+	return &Client{base: base, token: token, http: &http.Client{Timeout: 30 * time.Second}}
 }
 
 func (c *Client) Orders(date string) ([]Order, error) {
@@ -39,6 +39,9 @@ func (c *Client) Orders(date string) ([]Order, error) {
 		return nil, err
 	}
 	defer res.Body.Close()
+	if res.StatusCode == 401 {
+		return nil, fmt.Errorf("orders API refused the token; set ACME_TOKEN")
+	}
 	if res.StatusCode != 200 {
 		return nil, fmt.Errorf("orders API answered %d", res.StatusCode)
 	}
